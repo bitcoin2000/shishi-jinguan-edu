@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石室锦官算力高中 — Loop Engineering Agent 生态</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans SC', 'JetBrains Mono', monospace;
+      background: #f8fafc;
+      min-height: 100vh;
+      padding: 2rem 2rem 4rem;
+      color: #1e293b;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+    .header { margin-bottom: 1.5rem; }
+    .header-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.3rem; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+    .badge-indigo { background: #eef2ff; color: #4338ca; }
+    .badge-emerald { background: #ecfdf5; color: #065f46; }
+    .badge-amber { background: #fffbeb; color: #92400e; }
+    .badge-rose { background: #fff1f2; color: #be123c; }
+    .pulse-dot { width: 10px; height: 10px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    h1 { font-size: 1.4rem; font-weight: 700; color: #0f172a; letter-spacing: -0.01em; }
+    .subtitle { color: #64748b; font-size: 0.82rem; margin-left: 0.5rem; }
+    .diagram-container {
+      background: #ffffff;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .card {
+      background: #ffffff;
+      border-radius: 0.75rem;
+      border: 1px solid #e2e8f0;
+      padding: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .card-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.indigo { background: #6366f1; }
+    .card-dot.emerald { background: #10b981; }
+    .card-dot.amber { background: #f59e0b; }
+    .card-dot.rose { background: #f43f5e; }
+    .card-dot.blue { background: #3b82f6; }
+    .card h3 { font-size: 0.85rem; font-weight: 700; color: #0f172a; }
+    .card ul { list-style: none; color: #475569; font-size: 0.78rem; }
+    .card li { margin-bottom: 0.35rem; }
+    .footer { text-align: center; margin-top: 1.5rem; color: #94a3b8; font-size: 0.75rem; }
+    .source-tag { font-size: 0.62rem; color: #94a3b8; font-style: italic; }
+  </style>
+<meta name="robots" content="noindex, nofollow, noarchive">
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>石室锦官算力高中 — Loop Engineering Agent 教育生态</h1>
+        <span class="badge badge-indigo">Loop Engineering</span>
+        <span class="badge badge-emerald">Agent Skills</span>
+        <span class="badge badge-amber">Cadences</span>
+        <span class="badge badge-rose">Architecture Patterns</span>
+      </div>
+      <p class="subtitle">融合 Anthropic 四文档精华：六原语 · 渐进式技能 · 校园节律 · 单/多Agent架构 · Maker-Checker · 华为 Ascend 本地部署</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1400 1100">
+
+        <defs>
+          <marker id="arr-indigo" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6366f1"/></marker>
+          <marker id="arr-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/></marker>
+          <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/></marker>
+          <marker id="arr-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b"/></marker>
+          <marker id="arr-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6"/></marker>
+          <marker id="arr-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4"/></marker>
+          <marker id="arr-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f43f5e"/></marker>
+          <marker id="arr-slate" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f1f5f9" stroke-width="0.7"/>
+          </pattern>
+          <filter id="sh" x="-3%" y="-3%" width="108%" height="112%">
+            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.05"/>
+          </filter>
+          <filter id="sh-lite" x="-2%" y="-2%" width="106%" height="108%">
+            <feDropShadow dx="0" dy="0.5" stdDeviation="1" flood-color="#0f172a" flood-opacity="0.04"/>
+          </filter>
+        </defs>
+
+        <!-- BG -->
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+
+        <!-- ====== REGIONS ====== -->
+
+        <!-- Left: Loop Engineering -->
+        <rect x="12" y="10" width="270" height="1080" rx="10" fill="rgba(99,102,241,0.02)" stroke="#c7d2fe" stroke-width="0.8" stroke-dasharray="6,3"/>
+        <text x="24" y="28" fill="#6366f1" font-size="9" font-weight="700">Loop Engineering 理论层</text>
+        <text x="24" y="41" fill="#a5b4fc" font-size="6.5">Loop Engineering Paper · Agent Skills Guide</text>
+
+        <!-- Center: Agent Ecosystem + Teaching Loop -->
+        <rect x="295" y="10" width="790" height="635" rx="10" fill="rgba(16,185,129,0.015)" stroke="#a7f3d0" stroke-width="0.8" stroke-dasharray="6,3"/>
+        <text x="307" y="28" fill="#10b981" font-size="9" font-weight="700">Agent 生态 + 教学闭环</text>
+        <text x="307" y="41" fill="#6ee7b7" font-size="6.5">Architecture Patterns · Cadences Report</text>
+
+        <!-- Right: Infrastructure -->
+        <rect x="1098" y="10" width="290" height="635" rx="10" fill="rgba(100,116,139,0.02)" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="6,3"/>
+        <text x="1110" y="28" fill="#64748b" font-size="9" font-weight="700">基础设施 &amp; 技能仓库</text>
+
+        <!-- Bottom: Cadences & Scenarios -->
+        <rect x="12" y="660" width="1376" height="425" rx="10" fill="rgba(245,158,11,0.015)" stroke="#fde68a" stroke-width="0.8" stroke-dasharray="6,3"/>
+        <text x="24" y="678" fill="#f59e0b" font-size="9" font-weight="700">校园节律 (Cadences) × 教学应用场景</text>
+        <text x="24" y="691" fill="#fcd34d" font-size="6.5">Economic Index: Cadences Report</text>
+
+        <!-- ====== COLUMN 1: LOOP ENGINEERING THEORY ====== -->
+
+        <!-- Section A: 6 Primitives -->
+        <text x="18" y="62" fill="#4338ca" font-size="8.5" font-weight="700">§ 六结构原语 (Six Primitives)</text>
+
+        <!-- ① Automation -->
+        <rect x="18" y="72" width="258" height="40" rx="6" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1" filter="url(#sh-lite)"/>
+        <circle cx="36" cy="92" r="10" fill="#6366f1"/>
+        <text x="36" y="96" fill="white" font-size="9" font-weight="700" text-anchor="middle">①</text>
+        <text x="54" y="90" fill="#3730a3" font-size="9.5" font-weight="700">Automation 自动化</text>
+        <text x="54" y="104" fill="#64748b" font-size="6.8">Cron · Webhook · /loop · /goal</text>
+
+        <!-- ② Skill -->
+        <rect x="18" y="117" width="258" height="40" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1" filter="url(#sh-lite)"/>
+        <circle cx="36" cy="137" r="10" fill="#10b981"/>
+        <text x="36" y="141" fill="white" font-size="9" font-weight="700" text-anchor="middle">②</text>
+        <text x="54" y="135" fill="#065f46" font-size="9.5" font-weight="700">Skill 技能文件</text>
+        <text x="54" y="149" fill="#64748b" font-size="6.8">SKILL.md — 永久过程知识</text>
+
+        <!-- ③ State -->
+        <rect x="18" y="162" width="258" height="40" rx="6" fill="#fefce8" stroke="#fde68a" stroke-width="1" filter="url(#sh-lite)"/>
+        <circle cx="36" cy="182" r="10" fill="#eab308"/>
+        <text x="36" y="186" fill="white" font-size="9" font-weight="700" text-anchor="middle">③</text>
+        <text x="54" y="180" fill="#854d0e" font-size="9.5" font-weight="700">State 状态文件</text>
+        <text x="54" y="194" fill="#64748b" font-size="6.8">STATE.md — 跨会话持久记忆</text>
+
+        <!-- ④ Verifier -->
+        <rect x="18" y="207" width="258" height="40" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1" filter="url(#sh-lite)"/>
+        <circle cx="36" cy="227" r="10" fill="#f43f5e"/>
+        <text x="36" y="231" fill="white" font-size="9" font-weight="700" text-anchor="middle">④</text>
+        <text x="54" y="225" fill="#be123c" font-size="9.5" font-weight="700">Verifier 独立验证</text>
+        <text x="54" y="239" fill="#64748b" font-size="6.8">Maker ≠ Checker · Evaluator Agent</text>
+
+        <!-- ⑤ Worktree -->
+        <rect x="18" y="252" width="258" height="40" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1" filter="url(#sh-lite)"/>
+        <circle cx="36" cy="272" r="10" fill="#8b5cf6"/>
+        <text x="36" y="276" fill="white" font-size="9" font-weight="700" text-anchor="middle">⑤</text>
+        <text x="54" y="270" fill="#5b21b6" font-size="9.5" font-weight="700">Worktree 并行隔离</text>
+        <text x="54" y="284" fill="#64748b" font-size="6.8">独立工作区 · 无冲突并行</text>
+
+        <!-- ⑥ Connector -->
+        <rect x="18" y="297" width="258" height="40" rx="6" fill="#ecfeff" stroke="#67e8f9" stroke-width="1" filter="url(#sh-lite)"/>
+        <circle cx="36" cy="317" r="10" fill="#06b6d4"/>
+        <text x="36" y="321" fill="white" font-size="9" font-weight="700" text-anchor="middle">⑥</text>
+        <text x="54" y="315" fill="#155e75" font-size="9.5" font-weight="700">Connector 连接器</text>
+        <text x="54" y="329" fill="#64748b" font-size="6.8">MCP · 飞书 · Ascend · SQLite</text>
+
+        <!-- Connector arrows between primitives -->
+        <line x1="147" y1="112" x2="147" y2="117" stroke="#d1d5db" stroke-width="0.6"/>
+        <line x1="147" y1="157" x2="147" y2="162" stroke="#d1d5db" stroke-width="0.6"/>
+        <line x1="147" y1="202" x2="147" y2="207" stroke="#d1d5db" stroke-width="0.6"/>
+        <line x1="147" y1="247" x2="147" y2="252" stroke="#d1d5db" stroke-width="0.6"/>
+        <line x1="147" y1="292" x2="147" y2="297" stroke="#d1d5db" stroke-width="0.6"/>
+
+        <!-- Section B: Maker-Checker -->
+        <text x="18" y="360" fill="#4338ca" font-size="8.5" font-weight="700">§ Maker–Checker 分离</text>
+        <text x="18" y="374" fill="#64748b" font-size="6.5">Citadel · Jane Street · Renaissance</text>
+
+        <rect x="18" y="384" width="120" height="55" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3" filter="url(#sh-lite)"/>
+        <text x="78" y="406" fill="#065f46" font-size="9.5" font-weight="700" text-anchor="middle">Maker</text>
+        <text x="78" y="422" fill="#64748b" font-size="7" text-anchor="middle">Generator 0.7</text>
+        <text x="78" y="434" fill="#64748b" font-size="6.5" text-anchor="middle">生成·创造</text>
+
+        <rect x="156" y="384" width="120" height="55" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3" filter="url(#sh-lite)"/>
+        <text x="216" y="406" fill="#be123c" font-size="9.5" font-weight="700" text-anchor="middle">Checker</text>
+        <text x="216" y="422" fill="#64748b" font-size="7" text-anchor="middle">Evaluator 0.1</text>
+        <text x="216" y="434" fill="#64748b" font-size="6.5" text-anchor="middle">默认假设坏了</text>
+
+        <line x1="138" y1="411" x2="154" y2="411" stroke="#f43f5e" stroke-width="1.2" marker-end="url(#arr-rose)"/>
+        <text x="146" y="407" fill="#f43f5e" font-size="6">验证</text>
+
+        <text x="18" y="460" fill="#64748b" font-size="6.3">"an agent asked to grade its own</text>
+        <text x="18" y="472" fill="#64748b" font-size="6.3">output tends to praise it"</text>
+
+        <!-- Section C: Progressive Disclosure -->
+        <text x="18" y="500" fill="#4338ca" font-size="8.5" font-weight="700">§ 渐进式技能 (Progressive Disclosure)</text>
+        <text x="18" y="514" fill="#64748b" font-size="6.5">Agent Skills Guide: 3-Level Model</text>
+
+        <rect x="18" y="524" width="258" height="32" rx="4" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/>
+        <text x="24" y="544" fill="#3730a3" font-size="8" font-weight="700">Level 1 · YAML frontmatter</text>
+        <text x="230" y="544" fill="#64748b" font-size="7">Always loaded</text>
+
+        <rect x="18" y="561" width="258" height="32" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.2"/>
+        <text x="24" y="581" fill="#3730a3" font-size="8" font-weight="700">Level 2 · SKILL.md body</text>
+        <text x="230" y="581" fill="#64748b" font-size="7">On trigger</text>
+
+        <rect x="18" y="598" width="258" height="32" rx="4" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.2"/>
+        <text x="24" y="618" fill="#312e81" font-size="8" font-weight="700">Level 3 · references/</text>
+        <text x="230" y="618" fill="#64748b" font-size="7">On demand</text>
+
+        <text x="18" y="650" fill="#64748b" font-size="6.3">Skills = MCP食谱 (kitchen analogy)</text>
+        <text x="18" y="662" fill="#64748b" font-size="6.3">MCP = 厨房工具 · Skills = 菜谱</text>
+
+        <!-- Section D: Single→Multi Progression -->
+        <text x="18" y="695" fill="#4338ca" font-size="8.5" font-weight="700">§ Start Simple → Scale</text>
+        <text x="18" y="709" fill="#64748b" font-size="6.5">Agent Patterns: Chapter 3</text>
+
+        <rect x="18" y="719" width="258" height="50" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="28" y="738" fill="#475569" font-size="7.5" font-weight="700">Phase 1 · 单Agent</text>
+        <text x="28" y="754" fill="#64748b" font-size="6.8">数学科先跑通 · 验证价值</text>
+        <text x="195" y="738" fill="#10b981" font-size="6.5">← 当前</text>
+
+        <rect x="18" y="774" width="258" height="50" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+        <text x="28" y="793" fill="#64748b" font-size="7.5" font-weight="600">Phase 2 · 多Agent</text>
+        <text x="28" y="809" fill="#94a3b8" font-size="6.8">数学+物理+化学 · 教研协同</text>
+
+        <rect x="18" y="829" width="258" height="50" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+        <text x="28" y="848" fill="#64748b" font-size="7.5" font-weight="600">Phase 3 · 全生态</text>
+        <text x="28" y="864" fill="#94a3b8" font-size="6.8">管理层+全学科+学生服务</text>
+
+        <!-- Bottom of column 1: 核心金句 -->
+        <rect x="18" y="895" width="258" height="78" rx="6" fill="#fefce8" stroke="#fde68a" stroke-width="1"/>
+        <text x="28" y="914" fill="#854d0e" font-size="7.5" font-weight="700">Loop Engineering 核心命题</text>
+        <text x="28" y="932" fill="#a16207" font-size="6.8">"The practitioner is no longer</text>
+        <text x="28" y="946" fill="#a16207" font-size="6.8">inside the loop, but outside,</text>
+        <text x="28" y="960" fill="#a16207" font-size="6.8">building the loop."</text>
+
+        <text x="18" y="990" fill="#64748b" font-size="6.3">Boris Cherny (Anthropic)</text>
+        <text x="18" y="1002" fill="#64748b" font-size="6.3">Addy Osmani (Google Chrome)</text>
+        <text x="18" y="1014" fill="#64748b" font-size="6.3">Peter Steinberger</text>
+
+        <!-- ====== COLUMN 2: AGENT ECOSYSTEM + TEACHING LOOP ====== -->
+
+        <!-- Section E: 3-Tier Agent Hierarchy -->
+        <!-- Tier 1: 管理层 -->
+        <rect x="307" y="55" width="768" height="105" rx="8" fill="rgba(59,130,246,0.04)" stroke="#93c5fd" stroke-width="1"/>
+        <text x="319" y="73" fill="#3b82f6" font-size="8.5" font-weight="700">Tier 1 · 学校管理层 Agent</text>
+
+        <!-- 校长 -->
+        <rect x="317" y="82" width="165" height="68" rx="7" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3" filter="url(#sh)"/>
+        <rect x="323" y="88" width="46" height="18" rx="4" fill="#3b82f6"/>
+        <text x="346" y="101" fill="white" font-size="8.5" font-weight="700" text-anchor="middle">Principal</text>
+        <text x="400" y="106" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">校长 Agent</text>
+        <text x="400" y="122" fill="#64748b" font-size="6.8" text-anchor="middle">战略决策 · 全校学情概览</text>
+        <text x="400" y="136" fill="#64748b" font-size="6.8" text-anchor="middle">教学质量监控 · 资源调配</text>
+        <text x="400" y="148" fill="#93c5fd" font-size="6.3" text-anchor="middle">Skill: principal_dashboard.md</text>
+
+        <!-- 教务 -->
+        <rect x="495" y="82" width="165" height="68" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3" filter="url(#sh)"/>
+        <rect x="501" y="88" width="46" height="18" rx="4" fill="#3b82f6"/>
+        <text x="524" y="101" fill="white" font-size="8.5" font-weight="700" text-anchor="middle">Dean</text>
+        <text x="578" y="106" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">教务主任 Agent</text>
+        <text x="578" y="122" fill="#64748b" font-size="6.8" text-anchor="middle">排课调度 · 考试安排</text>
+        <text x="578" y="136" fill="#64748b" font-size="6.8" text-anchor="middle">教师工作量 · 学情周报</text>
+        <text x="578" y="148" fill="#93c5fd" font-size="6.3" text-anchor="middle">Skill: scheduling_engine.md</text>
+
+        <!-- 教研组长 -->
+        <rect x="673" y="82" width="165" height="68" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3" filter="url(#sh)"/>
+        <rect x="679" y="88" width="46" height="18" rx="4" fill="#3b82f6"/>
+        <text x="702" y="101" fill="white" font-size="8.5" font-weight="700" text-anchor="middle">DeptHead</text>
+        <text x="756" y="106" fill="#1e40af" font-size="9.5" font-weight="700" text-anchor="middle">教研组长 Agent</text>
+        <text x="756" y="122" fill="#64748b" font-size="6.8" text-anchor="middle">教案审核 · 命题把关</text>
+        <text x="756" y="136" fill="#64748b" font-size="6.8" text-anchor="middle">教研活动 · 质量评审</text>
+        <text x="756" y="148" fill="#93c5fd" font-size="6.3" text-anchor="middle">Skill: quality_review.md</text>
+
+        <!-- Tier 1 horizontal connectors -->
+        <line x1="482" y1="116" x2="493" y2="116" stroke="#93c5fd" stroke-width="1"/>
+        <line x1="660" y1="116" x2="671" y2="116" stroke="#93c5fd" stroke-width="1"/>
+
+        <!-- Tier 1 → Tier 2 arrows -->
+        <line x1="400" y1="150" x2="400" y2="182" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="3,3" marker-end="url(#arr-blue)"/>
+        <text x="408" y="170" fill="#3b82f6" font-size="6">审批</text>
+        <line x1="578" y1="150" x2="578" y2="182" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="3,3" marker-end="url(#arr-blue)"/>
+        <text x="586" y="170" fill="#3b82f6" font-size="6">调度</text>
+        <line x1="756" y1="150" x2="756" y2="182" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="3,3" marker-end="url(#arr-blue)"/>
+        <text x="764" y="170" fill="#3b82f6" font-size="6">审核</text>
+
+        <!-- Tier 2: 学科教师 Agent -->
+        <rect x="307" y="178" width="768" height="210" rx="8" fill="rgba(16,185,129,0.03)" stroke="#6ee7b7" stroke-width="1"/>
+        <text x="319" y="196" fill="#10b981" font-size="8.5" font-weight="700">Tier 2 · 学科教师 Agent（Maker–Checker 对）</text>
+
+        <!-- 数学 P1 -->
+        <rect x="317" y="208" width="240" height="170" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8" filter="url(#sh)"/>
+        <rect x="323" y="216" width="34" height="18" rx="3" fill="#10b981"/>
+        <text x="340" y="229" fill="white" font-size="9" font-weight="700" text-anchor="middle">P1</text>
+        <text x="437" y="236" fill="#065f46" font-size="10" font-weight="700" text-anchor="middle">数学老师 Agent</text>
+        <line x1="330" y1="250" x2="544" y2="250" stroke="#a7f3d0" stroke-width="0.6"/>
+
+        <!-- Maker box -->
+        <rect x="325" y="258" width="108" height="55" rx="5" fill="#d1fae5" stroke="#6ee7b7" stroke-width="0.8"/>
+        <text x="379" y="275" fill="#065f46" font-size="7.5" font-weight="700" text-anchor="middle">Maker 教师</text>
+        <text x="379" y="289" fill="#64748b" font-size="6.3" text-anchor="middle">备课·出题·批改</text>
+        <text x="379" y="302" fill="#64748b" font-size="6.3" text-anchor="middle">5段式教案·分层出题</text>
+        <text x="379" y="315" fill="#059669" font-size="6" text-anchor="middle">model: deepseek-chat t=0.7</text>
+
+        <!-- Checker box -->
+        <rect x="440" y="258" width="108" height="55" rx="5" fill="#fecdd3" stroke="#fda4af" stroke-width="0.8"/>
+        <text x="494" y="275" fill="#be123c" font-size="7.5" font-weight="700" text-anchor="middle">Checker 评审</text>
+        <text x="494" y="289" fill="#64748b" font-size="6.3" text-anchor="middle">独立验证·命题审核</text>
+        <text x="494" y="302" fill="#64748b" font-size="6.3" text-anchor="middle">verify_5checks</text>
+        <text x="494" y="315" fill="#e11d48" font-size="6" text-anchor="middle">model: deepseek-reasoner t=0.1</text>
+
+        <line x1="433" y1="285" x2="438" y2="285" stroke="#f43f5e" stroke-width="1.2" marker-end="url(#arr-rose)"/>
+
+        <text x="437" y="338" fill="#64748b" font-size="6.5" text-anchor="middle">📐苏格拉底式 · 📝分层出题 · ✅分步批改</text>
+        <text x="437" y="352" fill="#64748b" font-size="6.5" text-anchor="middle">📊BKT掌握度 · 🔁3层递进平行题</text>
+        <text x="437" y="370" fill="#10b981" font-size="6" text-anchor="middle">Skill: math_teacher.md · State: class_math.md</text>
+
+        <!-- 物理 P2 -->
+        <rect x="570" y="208" width="240" height="170" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6" filter="url(#sh)"/>
+        <rect x="576" y="216" width="34" height="18" rx="3" fill="#f59e0b"/>
+        <text x="593" y="229" fill="white" font-size="9" font-weight="700" text-anchor="middle">P2</text>
+        <text x="690" y="236" fill="#92400e" font-size="10" font-weight="700" text-anchor="middle">物理老师 Agent</text>
+        <line x1="583" y1="250" x2="797" y2="250" stroke="#fde68a" stroke-width="0.6"/>
+
+        <rect x="578" y="258" width="108" height="55" rx="5" fill="#fef3c7" stroke="#fcd34d" stroke-width="0.8"/>
+        <text x="632" y="275" fill="#92400e" font-size="7.5" font-weight="700" text-anchor="middle">Maker</text>
+        <text x="632" y="289" fill="#64748b" font-size="6.3" text-anchor="middle">实验设计·公式推导</text>
+        <text x="632" y="302" fill="#64748b" font-size="6.3" text-anchor="middle">图像教学·计算批改</text>
+        <text x="632" y="315" fill="#d97706" font-size="6" text-anchor="middle">t=0.7</text>
+
+        <rect x="693" y="258" width="108" height="55" rx="5" fill="#fecdd3" stroke="#fda4af" stroke-width="0.8"/>
+        <text x="747" y="275" fill="#be123c" font-size="7.5" font-weight="700" text-anchor="middle">Checker</text>
+        <text x="747" y="289" fill="#64748b" font-size="6.3" text-anchor="middle">单位校验·安全审查</text>
+        <text x="747" y="302" fill="#64748b" font-size="6.3" text-anchor="middle">实验合理性验证</text>
+        <text x="747" y="315" fill="#e11d48" font-size="6" text-anchor="middle">t=0.1</text>
+
+        <line x1="686" y1="285" x2="691" y2="285" stroke="#f43f5e" stroke-width="1.2" marker-end="url(#arr-rose)"/>
+
+        <text x="690" y="338" fill="#64748b" font-size="6.5" text-anchor="middle">🔬实验方案 · 📐v-t/F-s图 · ⚡单位校验</text>
+        <text x="690" y="352" fill="#64748b" font-size="6.5" text-anchor="middle">🧲电磁题型 · 🔁数学前置联动</text>
+        <text x="690" y="370" fill="#f59e0b" font-size="6" text-anchor="middle">Skill: physics_teacher.md</text>
+
+        <!-- 化学 P3 -->
+        <rect x="823" y="208" width="240" height="170" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4" filter="url(#sh)"/>
+        <rect x="829" y="216" width="34" height="18" rx="3" fill="#8b5cf6"/>
+        <text x="846" y="229" fill="white" font-size="9" font-weight="700" text-anchor="middle">P3</text>
+        <text x="943" y="236" fill="#5b21b6" font-size="10" font-weight="700" text-anchor="middle">化学老师 Agent</text>
+        <line x1="836" y1="250" x2="1050" y2="250" stroke="#ddd6fe" stroke-width="0.6"/>
+
+        <rect x="831" y="258" width="108" height="55" rx="5" fill="#ede9fe" stroke="#c4b5fd" stroke-width="0.8"/>
+        <text x="885" y="275" fill="#5b21b6" font-size="7.5" font-weight="700" text-anchor="middle">Maker</text>
+        <text x="885" y="289" fill="#64748b" font-size="6.3" text-anchor="middle">方程式·计算·推断</text>
+        <text x="885" y="302" fill="#64748b" font-size="6.3" text-anchor="middle">实验安全·3D分子</text>
+        <text x="885" y="315" fill="#7c3aed" font-size="6" text-anchor="middle">t=0.7</text>
+
+        <rect x="946" y="258" width="108" height="55" rx="5" fill="#fecdd3" stroke="#fda4af" stroke-width="0.8"/>
+        <text x="1000" y="275" fill="#be123c" font-size="7.5" font-weight="700" text-anchor="middle">Checker</text>
+        <text x="1000" y="289" fill="#64748b" font-size="6.3" text-anchor="middle">配平验证·安全审查</text>
+        <text x="1000" y="302" fill="#64748b" font-size="6.3" text-anchor="middle">物质推断合理性</text>
+        <text x="1000" y="315" fill="#e11d48" font-size="6" text-anchor="middle">t=0.1</text>
+
+        <line x1="939" y1="285" x2="944" y2="285" stroke="#f43f5e" stroke-width="1.2" marker-end="url(#arr-rose)"/>
+
+        <text x="943" y="338" fill="#64748b" font-size="6.5" text-anchor="middle">⚗️配平·🧪安全·📊摩尔计算</text>
+        <text x="943" y="352" fill="#64748b" font-size="6.5" text-anchor="middle">🔬微观可视化·🔁物质推断链</text>
+        <text x="943" y="370" fill="#8b5cf6" font-size="6" text-anchor="middle">Skill: chemistry_teacher.md</text>
+
+        <!-- Teacher inter-arrows: 教研协作 -->
+        <line x1="557" y1="293" x2="568" y2="293" stroke="#d1d5db" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="562" y="289" fill="#9ca3af" font-size="5.5">协作</text>
+        <line x1="810" y1="293" x2="821" y2="293" stroke="#d1d5db" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="815" y="289" fill="#9ca3af" font-size="5.5">协作</text>
+
+        <!-- Tier 3: 学生服务 Agent -->
+        <rect x="307" y="405" width="768" height="90" rx="8" fill="rgba(6,182,212,0.03)" stroke="#67e8f9" stroke-width="1"/>
+        <text x="319" y="423" fill="#06b6d4" font-size="8.5" font-weight="700">Tier 3 · 学生服务 Agent</text>
+
+        <rect x="317" y="433" width="180" height="52" rx="6" fill="#ecfeff" stroke="#22d3ee" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="407" y="454" fill="#155e75" font-size="8.5" font-weight="700" text-anchor="middle">学习助手</text>
+        <text x="407" y="470" fill="#64748b" font-size="6.5" text-anchor="middle">苏格拉底对话·自适应练习</text>
+        <text x="407" y="482" fill="#0891b2" font-size="6" text-anchor="middle">SSE流式·学生端直连</text>
+
+        <rect x="510" y="433" width="180" height="52" rx="6" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="600" y="454" fill="#155e75" font-size="8.5" font-weight="700" text-anchor="middle">智能批改</text>
+        <text x="600" y="470" fill="#64748b" font-size="6.5" text-anchor="middle">分步评分·E1-E5错因</text>
+        <text x="600" y="482" fill="#0891b2" font-size="6" text-anchor="middle">低置信度→教师复核</text>
+
+        <rect x="703" y="433" width="180" height="52" rx="6" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="793" y="454" fill="#155e75" font-size="8.5" font-weight="700" text-anchor="middle">学情诊断</text>
+        <text x="793" y="470" fill="#64748b" font-size="6.5" text-anchor="middle">BKT掌握度·班级热力图</text>
+        <text x="793" y="482" fill="#0891b2" font-size="6" text-anchor="middle">预警推送·补救路径</text>
+
+        <!-- Teacher → Student downward arrow -->
+        <line x1="437" y1="378" x2="437" y2="431" stroke="#06b6d4" stroke-width="0.8" stroke-dasharray="3,3" marker-end="url(#arr-cyan)"/>
+        <line x1="690" y1="378" x2="690" y2="431" stroke="#06b6d4" stroke-width="0.8" stroke-dasharray="3,3" marker-end="url(#arr-cyan)"/>
+        <line x1="943" y1="378" x2="943" y2="431" stroke="#06b6d4" stroke-width="0.8" stroke-dasharray="3,3" marker-end="url(#arr-cyan)"/>
+
+        <!-- ====== 5-STAGE TEACHING LOOP ====== -->
+
+        <rect x="307" y="510" width="768" height="120" rx="8" fill="rgba(99,102,241,0.03)" stroke="#a5b4fc" stroke-width="1"/>
+        <text x="319" y="528" fill="#6366f1" font-size="8.5" font-weight="700">五阶段教学循环 (Teaching Loop)</text>
+
+        <!-- Stage boxes -->
+        <rect x="315" y="540" width="125" height="80" rx="7" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="377" y="560" fill="#4338ca" font-size="8.5" font-weight="700" text-anchor="middle">① 备课</text>
+        <text x="377" y="576" fill="#64748b" font-size="6.3" text-anchor="middle">学情自适应</text>
+        <text x="377" y="590" fill="#64748b" font-size="6.3" text-anchor="middle">5段式教案生成</text>
+        <text x="377" y="612" fill="#6366f1" font-size="5.8" text-anchor="middle">Maker</text>
+
+        <line x1="440" y1="580" x2="455" y2="580" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arr-indigo)"/>
+
+        <rect x="458" y="540" width="125" height="80" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="520" y="560" fill="#4338ca" font-size="8.5" font-weight="700" text-anchor="middle">② 出题</text>
+        <text x="520" y="576" fill="#64748b" font-size="6.3" text-anchor="middle">PLAN→GEN</text>
+        <text x="520" y="590" fill="#64748b" font-size="6.3" text-anchor="middle">→VERIFY</text>
+        <text x="520" y="612" fill="#6366f1" font-size="5.8" text-anchor="middle">Maker→Checker</text>
+
+        <line x1="583" y1="580" x2="598" y2="580" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arr-indigo)"/>
+
+        <rect x="601" y="540" width="125" height="80" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="663" y="560" fill="#4338ca" font-size="8.5" font-weight="700" text-anchor="middle">③ 教学</text>
+        <text x="663" y="576" fill="#64748b" font-size="6.3" text-anchor="middle">苏格拉底式</text>
+        <text x="663" y="590" fill="#64748b" font-size="6.3" text-anchor="middle">SSE流式推送</text>
+        <text x="663" y="612" fill="#6366f1" font-size="5.8" text-anchor="middle">execute</text>
+
+        <line x1="726" y1="580" x2="741" y2="580" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arr-indigo)"/>
+
+        <rect x="744" y="540" width="125" height="80" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="806" y="560" fill="#4338ca" font-size="8.5" font-weight="700" text-anchor="middle">④ 批改+诊断</text>
+        <text x="806" y="576" fill="#64748b" font-size="6.3" text-anchor="middle">分步评分·错因</text>
+        <text x="806" y="590" fill="#64748b" font-size="6.3" text-anchor="middle">BKT+前置追溯</text>
+        <text x="806" y="612" fill="#6366f1" font-size="5.8" text-anchor="middle">Checker主导</text>
+
+        <line x1="869" y1="580" x2="884" y2="580" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arr-indigo)"/>
+
+        <rect x="887" y="540" width="125" height="80" rx="7" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5" filter="url(#sh-lite)"/>
+        <text x="949" y="560" fill="#3730a3" font-size="8.5" font-weight="700" text-anchor="middle">⑤ 迭代·监测</text>
+        <text x="949" y="576" fill="#64748b" font-size="6.3" text-anchor="middle">教学数据回流</text>
+        <text x="949" y="590" fill="#64748b" font-size="6.3" text-anchor="middle">Risk Monitor</text>
+        <text x="949" y="612" fill="#6366f1" font-size="5.8" text-anchor="middle">SKILL.md更新</text>
+
+        <!-- Feedback loop: ⑤→① -->
+        <path d="M 1012 540 L 1050 540 Q 1065 540 1065 555 L 1065 620 Q 1065 640 1050 640 L 315 640 Q 290 640 290 620 L 290 540"
+              fill="none" stroke="#6366f1" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#arr-indigo)"/>
+        <text x="690" y="635" fill="#6366f1" font-size="6.5" text-anchor="middle">⑤ 诊断数据回流 → ① 下次备课自适应优化 (SKILL.md Lessons Compound)</text>
+
+        <!-- ====== COLUMN 3: INFRASTRUCTURE ====== -->
+
+        <!-- Ascend -->
+        <rect x="1110" y="55" width="270" height="155" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" filter="url(#sh)"/>
+        <rect x="1122" y="65" width="40" height="20" rx="4" fill="#f43f5e"/>
+        <text x="1142" y="79" fill="white" font-size="10" font-weight="700" text-anchor="middle">昇腾</text>
+        <text x="1245" y="82" fill="#be123c" font-size="12" font-weight="700" text-anchor="middle">华为 Ascend 910B</text>
+        <line x1="1125" y1="100" x2="1365" y2="100" stroke="#fecdd3" stroke-width="0.6"/>
+        <text x="1245" y="118" fill="#881337" font-size="7.5" text-anchor="middle">Atlas 800T A2 · 8×NPU</text>
+        <text x="1245" y="134" fill="#881337" font-size="7.5" text-anchor="middle">Qwen2.5-72B-INT4</text>
+        <text x="1245" y="150" fill="#9f1239" font-size="7" text-anchor="middle">推理&lt;5s · 并发20路</text>
+        <text x="1245" y="166" fill="#9f1239" font-size="7" text-anchor="middle">数据不出校 · 150K Token/教师/日</text>
+        <text x="1245" y="182" fill="#9f1239" font-size="7" text-anchor="middle">软硬限+紧急借用机制</text>
+        <text x="1245" y="200" fill="#e11d48" font-size="6.5" font-weight="600" text-anchor="middle">Phase 2+ 部署目标</text>
+
+        <!-- Skills Repository -->
+        <rect x="1110" y="225" width="270" height="130" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="1245" y="246" fill="#334155" font-size="9.5" font-weight="700" text-anchor="middle">Skills 技能仓库</text>
+        <text x="1125" y="265" fill="#64748b" font-size="7">📋 SKILL.md × 8 Agent 专属</text>
+        <text x="1125" y="282" fill="#64748b" font-size="7">📖 references/ · 课标·教案·题库</text>
+        <text x="1125" y="299" fill="#64748b" font-size="7">🔧 scripts/ · 验证·自动化脚本</text>
+        <text x="1125" y="316" fill="#64748b" font-size="7">🔄 Progressive Disclosure 3级加载</text>
+        <text x="1125" y="333" fill="#64748b" font-size="7">🧩 Composability · 技能互相调用</text>
+        <text x="1125" y="350" fill="#94a3b8" font-size="6.5">MCP Kitchen: 工具=厨房 · 技能=菜谱</text>
+
+        <!-- Knowledge Base -->
+        <rect x="1110" y="370" width="270" height="115" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="1245" y="391" fill="#334155" font-size="9.5" font-weight="700" text-anchor="middle">本地知识库</text>
+        <text x="1125" y="410" fill="#64748b" font-size="7">🗺️ 知识图谱 — 数学+物理+化学 DAG</text>
+        <text x="1125" y="426" fill="#64748b" font-size="7">📝 243+参数化题库 · 3层递进平行题</text>
+        <text x="1125" y="442" fill="#64748b" font-size="7">📖 43份5段式教案模板</text>
+        <text x="1125" y="458" fill="#64748b" font-size="7">🧠 Memory [P]/[A]/[S] 遗忘式降级</text>
+        <text x="1125" y="474" fill="#64748b" font-size="7">📊 STATE.md 班级+学生持久状态</text>
+
+        <!-- Observability -->
+        <rect x="1110" y="500" width="270" height="125" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="1245" y="521" fill="#166534" font-size="9.5" font-weight="700" text-anchor="middle">可观测性 (Observability)</text>
+        <text x="1125" y="540" fill="#374151" font-size="7">📊 Dashboard — 每Agent状态实时监控</text>
+        <text x="1125" y="556" fill="#374151" font-size="7">🔔 配额预警 — 80%提醒·100%切换</text>
+        <text x="1125" y="572" fill="#374151" font-size="7">📈 采纳率追踪 — 教师👎率监控</text>
+        <text x="1125" y="588" fill="#374151" font-size="7">🛡️ Go/No-Go 检查点 — 采纳率≥70%</text>
+        <text x="1125" y="604" fill="#374151" font-size="7">⚠️ Verification Debt 监测 — 定期审计</text>
+        <text x="1125" y="620" fill="#94a3b8" font-size="6.5">"Build observable systems that explain themselves"</text>
+
+        <!-- ====== BOTTOM: CADENCES & SCENARIOS ====== -->
+
+        <!-- Cadences timeline -->
+        <text x="24" y="722" fill="#92400e" font-size="8.5" font-weight="700">校园日节律 (引自 Anthropic Economic Index: Cadences — "rhythms of the external world shape usage")</text>
+
+        <!-- Time blocks -->
+        <rect x="24" y="735" width="195" height="70" rx="6" fill="#fefce8" stroke="#fde68a" stroke-width="1" filter="url(#sh-lite)"/>
+        <text x="121" y="754" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">🌅 07:30 早自习</text>
+        <text x="121" y="770" fill="#64748b" font-size="6.5" text-anchor="middle">教务Agent推送今日重点</text>
+        <text x="121" y="784" fill="#64748b" font-size="6.5" text-anchor="middle">学生Agent推送昨日错题</text>
+        <text x="121" y="798" fill="#a16207" font-size="6" text-anchor="middle">/loop trigger: daily_briefing</text>
+
+        <line x1="219" y1="770" x2="237" y2="770" stroke="#f59e0b" stroke-width="1"/>
+
+        <rect x="240" y="735" width="195" height="70" rx="6" fill="#fefce8" stroke="#fcd34d" stroke-width="1" filter="url(#sh-lite)"/>
+        <text x="337" y="754" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">🏫 08:00-11:30 上午课</text>
+        <text x="337" y="770" fill="#64748b" font-size="6.5" text-anchor="middle">教师Agent实时出题辅助</text>
+        <text x="337" y="784" fill="#64748b" font-size="6.5" text-anchor="middle">SSE流式教学推送</text>
+        <text x="337" y="798" fill="#a16207" font-size="6" text-anchor="middle">context: 当前教学进度</text>
+
+        <line x1="435" y1="770" x2="453" y2="770" stroke="#f59e0b" stroke-width="1"/>
+
+        <rect x="456" y="735" width="195" height="70" rx="6" fill="#fefce8" stroke="#fcd34d" stroke-width="1" filter="url(#sh-lite)"/>
+        <text x="553" y="754" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">🍱 12:00-13:30 午休</text>
+        <text x="553" y="770" fill="#64748b" font-size="6.5" text-anchor="middle">批改Agent自动处理作业</text>
+        <text x="553" y="784" fill="#64748b" font-size="6.5" text-anchor="middle">低置信度→标记教师复核</text>
+        <text x="553" y="798" fill="#a16207" font-size="6" text-anchor="middle">/goal trigger: grade_all</text>
+
+        <line x1="651" y1="770" x2="669" y2="770" stroke="#f59e0b" stroke-width="1"/>
+
+        <rect x="672" y="735" width="195" height="70" rx="6" fill="#fefce8" stroke="#fcd34d" stroke-width="1" filter="url(#sh-lite)"/>
+        <text x="769" y="754" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">📚 14:00-17:00 下午课</text>
+        <text x="769" y="770" fill="#64748b" font-size="6.5" text-anchor="middle">学情数据持续收集</text>
+        <text x="769" y="784" fill="#64748b" font-size="6.5" text-anchor="middle">BKT实时更新</text>
+        <text x="769" y="798" fill="#a16207" font-size="6" text-anchor="middle">harness: 实时学情注入</text>
+
+        <line x1="867" y1="770" x2="885" y2="770" stroke="#f59e0b" stroke-width="1"/>
+
+        <rect x="888" y="735" width="195" height="70" rx="6" fill="#fefce8" stroke="#fcd34d" stroke-width="1" filter="url(#sh-lite)"/>
+        <text x="985" y="754" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">📋 17:00-18:00 教研</text>
+        <text x="985" y="770" fill="#64748b" font-size="6.5" text-anchor="middle">教研组长Agent审查教案</text>
+        <text x="985" y="784" fill="#64748b" font-size="6.5" text-anchor="middle">Maker→Checker Gate</text>
+        <text x="985" y="798" fill="#a16207" font-size="6" text-anchor="middle">state write: STATE.md</text>
+
+        <line x1="1083" y1="770" x2="1101" y2="770" stroke="#f59e0b" stroke-width="1"/>
+
+        <rect x="1104" y="735" width="195" height="70" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.2" filter="url(#sh-lite)"/>
+        <text x="1201" y="754" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">🌙 20:00 晚推送</text>
+        <text x="1201" y="770" fill="#64748b" font-size="6.5" text-anchor="middle">学情日报→Dashboard+飞书</text>
+        <text x="1201" y="784" fill="#64748b" font-size="6.5" text-anchor="middle">SKILL.md Lessons更新</text>
+        <text x="1201" y="798" fill="#a16207" font-size="6" text-anchor="middle">cron: 20:00 daily_report</text>
+
+        <!-- Application Scenarios -->
+        <text x="24" y="835" fill="#92400e" font-size="8.5" font-weight="700">一线教学应用场景 (5 Scenes × 5-Stage Loop)</text>
+
+        <!-- S1 -->
+        <rect x="24" y="850" width="255" height="105" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#sh-lite)"/>
+        <rect x="24" y="850" width="255" height="28" rx="7" fill="#10b981"/>
+        <rect x="24" y="870" width="255" height="8" fill="#10b981"/>
+        <text x="151" y="870" fill="white" font-size="9.5" font-weight="700" text-anchor="middle">📖 场景一：日常备课</text>
+        <text x="38" y="897" fill="#374151" font-size="7.5">教师输入：课题+难点+学情数据</text>
+        <text x="38" y="913" fill="#374151" font-size="7.5">备课Agent: 5段式教案+分层作业</text>
+        <text x="38" y="929" fill="#64748b" font-size="7">• 旧知→引入→讲解→例题→检测</text>
+        <text x="38" y="945" fill="#10b981" font-size="6.5" font-weight="600">省时: ~45min/课时 · 产出: 讲义+教案+检测</text>
+
+        <!-- S2 -->
+        <rect x="292" y="850" width="255" height="105" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#sh-lite)"/>
+        <rect x="292" y="850" width="255" height="28" rx="7" fill="#f59e0b"/>
+        <rect x="292" y="870" width="255" height="8" fill="#f59e0b"/>
+        <text x="419" y="870" fill="white" font-size="9.5" font-weight="700" text-anchor="middle">📝 场景二：智能出题</text>
+        <text x="306" y="897" fill="#374151" font-size="7.5">教师：学科+章节+难度+题型</text>
+        <text x="306" y="913" fill="#374151" font-size="7.5">出题Agent: PLAN→GEN→VERIFY</text>
+        <text x="306" y="929" fill="#64748b" font-size="7">• Maker生成→Checker验证·驳回≤3次</text>
+        <text x="306" y="945" fill="#f59e0b" font-size="6.5" font-weight="600">省时: ~2-4h/周 · 产出: exam.pdf + answerkey</text>
+
+        <!-- S3 -->
+        <rect x="560" y="850" width="255" height="105" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#sh-lite)"/>
+        <rect x="560" y="850" width="255" height="28" rx="7" fill="#8b5cf6"/>
+        <rect x="560" y="870" width="255" height="8" fill="#8b5cf6"/>
+        <text x="687" y="870" fill="white" font-size="9.5" font-weight="700" text-anchor="middle">✅ 场景三：作业批改</text>
+        <text x="574" y="897" fill="#374151" font-size="7.5">教师：上传答卷照片/扫描件</text>
+        <text x="574" y="913" fill="#374151" font-size="7.5">批改Agent: OCR→分步评分→错因分类</text>
+        <text x="574" y="929" fill="#64748b" font-size="7">• 客观题自动判·解答题分步·E1-E5</text>
+        <text x="574" y="945" fill="#8b5cf6" font-size="6.5" font-weight="600">省时: ~30-90min/天 · 低置信度→复核</text>
+
+        <!-- S4 -->
+        <rect x="828" y="850" width="255" height="105" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#sh-lite)"/>
+        <rect x="828" y="850" width="255" height="28" rx="7" fill="#06b6d4"/>
+        <rect x="828" y="870" width="255" height="8" fill="#06b6d4"/>
+        <text x="955" y="870" fill="white" font-size="9.5" font-weight="700" text-anchor="middle">📊 场景四：学情分析</text>
+        <text x="842" y="897" fill="#374151" font-size="7.5">自动：每周学情报告+班级热力图</text>
+        <text x="842" y="913" fill="#374151" font-size="7.5">诊断Agent: BKT→薄弱点聚类→预警</text>
+        <text x="842" y="929" fill="#64748b" font-size="7">• 学生×知识点矩阵 · 补救路径推荐</text>
+        <text x="842" y="945" fill="#06b6d4" font-size="6.5" font-weight="600">推送: Dashboard+飞书 · Go/No-Go检查</text>
+
+        <!-- S5 -->
+        <rect x="1096" y="850" width="255" height="105" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#sh-lite)"/>
+        <rect x="1096" y="850" width="255" height="28" rx="7" fill="#3b82f6"/>
+        <rect x="1096" y="870" width="255" height="8" fill="#3b82f6"/>
+        <text x="1223" y="870" fill="white" font-size="9.5" font-weight="700" text-anchor="middle">🤝 场景五：教研协作</text>
+        <text x="1110" y="897" fill="#374151" font-size="7.5">教研组长：命题审核·教案评审</text>
+        <text x="1110" y="913" fill="#374151" font-size="7.5">Agent链: 教师Maker→组长Checker→反馈</text>
+        <text x="1110" y="929" fill="#64748b" font-size="7">• Message Bus异步通信·采纳率追踪</text>
+        <text x="1110" y="945" fill="#3b82f6" font-size="6.5" font-weight="600">质量门: 教研组长采纳率≥70%上线</text>
+
+        <!-- Bottom strip: Design principles from all 4 docs -->
+        <rect x="24" y="970" width="1352" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="700" y="990" fill="#64748b" font-size="7" text-anchor="middle">
+          Start Simple → Scale Intelligently | Choose the right model for the job | Modular design · bend with progress, don't break | Skills = recipes · MCP = kitchen | Maker ≠ Checker · "the entity that produced cannot be trusted to grade" | Build observable systems | Lessons compound in SKILL.md
+        </text>
+        <text x="700" y="1008" fill="#94a3b8" font-size="6.5" text-anchor="middle">
+          Sources: Loop Engineering Paper (§II-VI) · Agent Skills Guide (Ch.1-3) · Economic Index: Cadences (Ch.1) · Building Effective AI Agents (Ch.3 Architecture Patterns)
+        </text>
+
+      </svg>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot indigo"></div>
+          <h3>六结构原语 × 教育映射 <span class="source-tag">Loop Eng. §II</span></h3>
+        </div>
+        <ul>
+          <li>① <b>Automation</b> — 学校日程 cron + /loop /goal 触发器</li>
+          <li>② <b>Skill</b> — 每Agent SKILL.md 存储永久的教学规则与经验</li>
+          <li>③ <b>State</b> — STATE.md 跨会话持久化班级学情与教案版本</li>
+          <li>④ <b>Verifier</b> — Evaluator Agent 独立评审（Maker ≠ Checker）</li>
+          <li>⑤ <b>Worktree</b> — 并行班级/学科隔离，互不干扰</li>
+          <li>⑥ <b>Connector</b> — MCP连接飞书/Ascend/SQLite/知识库</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>Maker–Checker × 渐进式技能 <span class="source-tag">Skills Guide Ch.1-2</span></h3>
+        </div>
+        <ul>
+          <li><b>Generator ≠ Evaluator</b>: 出题的不判题 · 批改的不审批</li>
+          <li><b>Maker 0.7</b> — 生成教学/出题/批改 (deepseek-chat)</li>
+          <li><b>Checker 0.1</b> — 独立验证 (deepseek-reasoner) "默认假设坏了"</li>
+          <li><b>Progressive Disclosure</b>: L1 YAML→L2 SKILL.md→L3 references/</li>
+          <li><b>Kitchen analogy</b>: MCP=厨房工具 · Skills=菜谱</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot amber"></div>
+          <h3>校园节律 × Agent 节奏 <span class="source-tag">Econ Index: Cadences</span></h3>
+        </div>
+        <ul>
+          <li>🌅 <b>07:30</b> 早自习 — Agent推送今日重点 + 昨日错题</li>
+          <li>🏫 <b>08:00-11:30</b> 上午课 — 实时出题辅助 + SSE流式教学</li>
+          <li>🍱 <b>12:00</b> 午休 — 自动批改作业 /goal trigger</li>
+          <li>📋 <b>17:00</b> 教研 — 教案审核 Maker→Checker Gate</li>
+          <li>🌙 <b>20:00</b> 晚推送 — 学情日报→Dashboard+飞书</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot blue"></div>
+          <h3>架构模式 × 华为 Ascend <span class="source-tag">Agent Patterns Ch.3</span></h3>
+        </div>
+        <ul>
+          <li><b>Start Simple</b>: Phase 1 数学单Agent → Phase 2 多科 → Phase 3 全生态</li>
+          <li><b>Modular Design</b>: 每Agent独立升级 · 新能力自然集成</li>
+          <li><b>华为 Ascend 910B</b>: Atlas 800T A2 · 推理&lt;5s · 数据不出校</li>
+          <li><b>150K Token/教师/日</b> · 软硬限+紧急借用</li>
+          <li><b>Observability</b>: Dashboard每Agent状态 · Verification Debt监测</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer">
+      石室锦官算力高中 · 基于 Loop Engineering 的多层级 Agent 教育生态 · 华为 Ascend 本地化部署
+      <br/>
+      <span class="source-tag">
+        Synthesis of: Loop Engineering for Self-Improving Hedge Funds · The Complete Guide to Building Skills for Claude ·
+        Anthropic Economic Index: Cadences · Building Effective AI Agents: Architecture Patterns and Implementation Frameworks
+      </span>
+    </p>
+  </div>
+</body>
+</html>
